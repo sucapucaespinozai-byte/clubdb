@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>ClubDB - Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="nav"><a href="/">Inicio</a><a href="/usuarios">Usuarios</a><a href="/promociones">Promociones</a><a href="/redenciones">Redenciones</a></div>
+<div class="container">
+    <h1 class="title">Bienvenido a Usuarios</h1>
+    <div class="card">
+        <div class="card-header">Gestión de Usuarios</div>
+        <div class="card-body">
+            <form th:action="@{/usuarios/guardar}" th:object="${nuevoUsuario}" method="post" class="form-inline">
+                <input type="hidden" th:field="*{id}">
+                <input type="text" th:field="*{nombre}" placeholder="Nombre Completo" required>
+                <input type="email" th:field="*{email}" placeholder="Email" required>
+                <select th:field="*{genero}" required>
+                    <option value="1">Masculino</option>
+                    <option value="2">Femenino</option>
+                    <option value="0">Otro</option>
+                </select>
+                <input type="date" th:field="*{fechaNacimiento}" required>
+                <input type="password" th:field="*{password}" placeholder="Contraseña" th:required="${editMode == null or !editMode}">
+                <button type="submit" class="btn-save">Guardar</button>
+            </form>
+            <table class="table">
+                <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Género</th><th>Fecha Nacimiento</th><th>Acciones</th></tr></thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}"></td><td th:text="${u.nombre}"></td><td th:text="${u.email}"></td>
+                    <td><span th:text="${u.genero == 1} ? 'Masculino' : (${u.genero == 2} ? 'Femenino' : 'Otro')"></span></td>
+                    <td th:text="${u.fechaNacimiento != null} ? ${#dates.format(u.fechaNacimiento, 'dd/MM/yyyy')} : ''"></td>
+                    <td>
+                        <a th:href="@{/usuarios/editar/{id}(id=${u.id})}" class="btn-edit">Editar</a>
+                        <a th:href="@{/usuarios/eliminar/{id}(id=${u.id})}" class="btn-delete" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

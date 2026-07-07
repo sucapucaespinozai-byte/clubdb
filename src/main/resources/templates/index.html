@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ClubDB - Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="nav">
+    <a href="/">Inicio</a>
+    <a href="/usuarios">Usuarios</a>
+    <a href="/promociones">Promociones</a>
+    <a href="/redenciones">Redenciones</a>
+</div>
+<div class="container">
+    <h1 class="title">Bienvenido a ClubDB</h1>
+    <div class="dashboard-grid">
+        <div class="dash-card">
+            <div class="dash-card-title">Total Usuarios</div>
+            <div class="dash-card-value" th:text="${totalUsuarios}">0</div>
+        </div>
+        <div class="dash-card" style="border-left-color: #ec4899;">
+            <div class="dash-card-title">Total Promociones</div>
+            <div class="dash-card-value" th:text="${totalPromos}">0</div>
+        </div>
+        <div class="dash-card" style="border-left-color: #10b981;">
+            <div class="dash-card-title">Total Redenciones</div>
+            <div class="dash-card-value" th:text="${totalRedenciones}">0</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

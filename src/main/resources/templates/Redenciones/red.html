@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ClubDB - Redenciones</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/usuarios">Usuarios</a>
+        <a href="/promociones">Promociones</a>
+        <a href="/redenciones">Redenciones</a>
+    </div>
+
+    <div class="container">
+        <h1 class="title">Bienvenido a Redenciones</h1>
+        <div class="card">
+            <div class="card-header">Gestión de Redenciones</div>
+            <div class="card-body">
+                
+                <form th:action="@{/redenciones/guardar}" th:object="${nuevaRedencion}" method="post" class="form-inline">
+                    <input type="hidden" th:field="*{id}">
+                    <input type="text" th:field="*{code}" placeholder="Código" required>
+                    
+                    <select th:field="*{usuarios.id}" required>
+                        <option value="" disabled selected>-- Usuario --</option>
+                        <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombre}"></option>
+                    </select>
+                    
+                    <select th:field="*{promociones.id}" required>
+                        <option value="" disabled selected>-- Promoción --</option>
+                        <option th:each="p : ${promociones}" th:value="${p.id}" th:text="${p.titulo}"></option>
+                    </select>
+
+                    <select th:field="*{redimido}" required>
+                        <option value="0">Pendiente</option>
+                        <option value="1">Redimido</option>
+                    </select>
+
+                    <button type="submit" class="btn-save">Guardar</button>
+                </form>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Código</th>
+                            <th>Usuario</th>
+                            <th>Promoción</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${redenciones}">
+                            <td th:text="${r.id}"></td>
+                            
+                            <td th:text="${r.code}"></td>
+                            
+                            <td th:text="${r.usuarios != null ? r.usuarios.nombre : ''}"></td>
+                            <td th:text="${r.promociones != null ? r.promociones.titulo : ''}"></td>
+                            
+                            <td>
+                                <span th:if="${r.redimido == 1}" class="badge badge-success">Redimido</span>
+                                <span th:if="${r.redimido != 1}" class="badge badge-danger">Pendiente</span>
+                            </td>
+                            <td>
+                                <a th:href="@{/redenciones/editar/{id}(id=${r.id})}" class="btn-edit">Editar</a>
+                                <a th:href="@{/redenciones/eliminar/{id}(id=${r.id})}" class="btn-delete" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
